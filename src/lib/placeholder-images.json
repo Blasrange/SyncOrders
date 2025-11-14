@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "logo",
+      "description": "Company Logo",
+      "imageUrl": "/favicon.ico",
+      "imageHint": "abstract logo"
+    }
+  ]
+}
