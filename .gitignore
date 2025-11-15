@@ -43,3 +43,10 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+
+# A partir de ahora, cada vez que quieras subir cambios simplemente:
+
+# git add .
+# git commit -m "mensaje describiendo cambios"
+# git push
