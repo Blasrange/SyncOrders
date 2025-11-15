@@ -1,3 +1,6 @@
+// ========================= TIPOS =========================
+
+/** Cliente del sistema */
 export type Client = {
   id: string;
   name: string;
@@ -15,18 +18,23 @@ export type Client = {
   filterField?: string;
 };
 
+/** Producto del sistema */
 export type Product = {
   id: string;
   name: string;
   sku: string;
 };
 
+/** Orden procesada */
 export type Order = {
   id: string;
   [key: string]: any;
 };
 
-export const systemFields = [
+// ========================= CONSTANTES =========================
+
+/** Campos estándar del sistema para órdenes/exportación */
+export const systemFields: string[] = [
   "ORDER",
   "ORDER2",
   "PURCHASE_ORDER",
@@ -62,6 +70,9 @@ export const systemFields = [
   "REFERENCE",
 ];
 
+// ========================= MOCKS / DATOS DE EJEMPLO =========================
+
+/** Clientes de ejemplo para pruebas/desarrollo */
 export const mockClients: Client[] = [
   {
     id: "quala",
@@ -90,27 +101,13 @@ export const mockClients: Client[] = [
     },
     filterField: "OBSERVACIONES",
   },
-  {
-    id: "cofradia",
-    name: "Cofradia",
-    contact: "admin@cofradia.com",
-    fileType: "CSV",
-    fieldMapping: [
-      { clientField: "product_id", systemField: "SKU" },
-      { clientField: "name", systemField: "REFERENCE" },
-      { clientField: "quantity", systemField: "QTY" },
-      { clientField: "unit", systemField: "UOM_CODE" },
-      { clientField: "delivery_date", systemField: "SERVICE_DATE" },
-    ],
-    fixedFields: [
-      { fieldName: "CUSTOMER_CODE", fieldValue: "CUST-COFRADIA-002" },
-    ],
-    combinedFields: [],
-    orderGeneration: {
-      enabled: true,
-      prefix: "COF-ORD-",
-      incrementForEachLine: false,
-      consecutive: 101,
-    },
-  },
+  // Puedes agregar más clientes de ejemplo aquí
+  // {
+  //   id: "cofradia",
+  //   name: "Cofradia",
+  //   contact: "admin@cofradia.com",
+  //   fileType: "CSV",
+  //   fieldMapping: [ ... ],
+  //   ...
+  // },
 ];

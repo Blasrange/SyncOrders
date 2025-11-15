@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { ClientDataUploader } from "./components/client-data-uploader";
 import { OrdersTable } from "./components/orders-table";
-import { Order, Client } from "@/lib/data";
+import { Order, Client, systemFields } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
 import {
@@ -123,7 +123,18 @@ export default function DashboardPage() {
             }
 
             if (value !== undefined && value !== null) {
-              order[mapping.systemField] = String(value);
+              if (mapping.systemField === "QTY") {
+                // Convertir a entero sin decimales ni comas
+                const intValue = parseInt(
+                  String(value).replace(/[,\.].*$/, ""),
+                  10
+                );
+                order[mapping.systemField] = isNaN(intValue)
+                  ? ""
+                  : String(intValue);
+              } else {
+                order[mapping.systemField] = String(value);
+              }
             }
           });
 
@@ -232,41 +243,7 @@ export default function DashboardPage() {
   };
 
   // Estructura de columnas requerida para la exportación
-  const EXPORT_COLUMNS = [
-    "ORDER",
-    "ORDER2",
-    "PURCHASE_ORDER",
-    "INVOICE",
-    "TRACKING",
-    "ORDER_DATE",
-    "SERVICE_DATE",
-    "SERVICE_DATE_MIN",
-    "SERVICE_DATE_MAX",
-    "OUTBOUNDTYPE_CODE",
-    "PRIORITY",
-    "NOTE",
-    "CARRIER_CODE",
-    "CUSTOMER_CODE",
-    "STORE_CODE",
-    "CITY_STORE_CODE",
-    "STORE_ADDRESS",
-    "STORE_PHONE",
-    "STORE2_CODE",
-    "STORE2_CITY_CODE",
-    "STORE2_ADDRESS",
-    "STORE2_PHONE",
-    "SKU",
-    "LOT",
-    "CREATED_DATE",
-    "EXPIRY_DATE",
-    "SERIAL",
-    "QUALITY_STATE",
-    "QTY",
-    "PRICE",
-    "TAXES",
-    "UOM_CODE",
-    "REFERENCE",
-  ];
+  const EXPORT_COLUMNS = systemFields;
 
   const exportToExcel = () => {
     if (processedOrders.length === 0) return;
@@ -366,7 +343,9 @@ export default function DashboardPage() {
           <Card className="flex items-center justify-center h-full min-h-[500px] border-dashed">
             <div className="text-center text-muted-foreground">
               <Loader2 className="mx-auto h-12 w-12 animate-spin" />
-              <p className="text-lg font-medium mt-4">Procesamiento de datos...</p>
+              <p className="text-lg font-medium mt-4">
+                Procesamiento de datos...
+              </p>
               <p>Aplicando transformaciones y generando órdenes.</p>
             </div>
           </Card>
@@ -393,7 +372,8 @@ export default function DashboardPage() {
             <div className="text-center text-muted-foreground">
               <p className="text-lg font-medium">No hay órdenes para mostrar</p>
               <p>
-                Selecciona un cliente, sube un archivo y los datos serán procesados.
+                Selecciona un cliente, sube un archivo y los datos serán
+                procesados.
               </p>
             </div>
           </Card>
